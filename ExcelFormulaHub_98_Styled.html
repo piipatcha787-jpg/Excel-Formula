@@ -1,0 +1,2730 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excel Formula Hub</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:"Segoe UI",Tahoma,sans-serif;
+}
+
+body{
+    background:linear-gradient(180deg,#f7fbff 0%,#eef8f5 100%);
+    color:#1e293b;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    background:linear-gradient(135deg,#087f5b 0%,#0b8f78 45%,#1971c2 100%);
+    color:white;
+    padding:18px 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 4px 20px rgba(0,0,0,.12);
+}
+
+.logo{
+    font-size:24px;
+    font-weight:800;
+    white-space:nowrap;
+}
+
+nav{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+}
+
+nav button{
+    border:none;
+    background:rgba(255,255,255,.14);
+    color:white;
+    padding:10px 15px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:14px;
+    transition:.2s;
+}
+
+nav button:hover,
+nav button.active{
+    background:white;
+    color:#087f5b;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    max-width:1200px;
+    margin:35px auto 20px;
+    padding:55px 30px;
+    border-radius:25px;
+    background:linear-gradient(135deg,#e9fff7 0%,#edf8ff 52%,#f4f0ff 100%);
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero:before,
+.hero:after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    background:rgba(25,113,194,.08);
+}
+
+.hero:before{
+    width:220px;
+    height:220px;
+    top:-80px;
+    left:-60px;
+}
+
+.hero:after{
+    width:260px;
+    height:260px;
+    bottom:-120px;
+    right:-70px;
+}
+
+.hero h1{
+    font-size:42px;
+    color:#075985;
+    margin-bottom:14px;
+    position:relative;
+    z-index:1;
+}
+
+.hero h1 span{
+    color:#087f5b;
+}
+
+.hero p{
+    max-width:850px;
+    margin:auto;
+    color:#52616b;
+    line-height:1.8;
+    position:relative;
+    z-index:1;
+}
+
+/* ================= MAIN ================= */
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:0 20px 50px;
+}
+
+.section{
+    display:none;
+}
+
+.section.active{
+    display:block;
+}
+
+.section-title{
+    text-align:center;
+    margin:25px 0;
+}
+
+.section-title h2{
+    color:#075985;
+    font-size:28px;
+}
+
+.section-title p{
+    color:#64748b;
+    margin-top:6px;
+}
+
+/* ================= SEARCH ================= */
+
+.search-box{
+    background:white;
+    padding:20px;
+    border-radius:18px;
+    box-shadow:0 5px 20px rgba(0,0,0,.06);
+    margin-bottom:25px;
+}
+
+.search-box input,
+.search-box select{
+    width:100%;
+    padding:14px;
+    border:1px solid #dbe5ec;
+    border-radius:10px;
+    outline:none;
+    font-size:15px;
+}
+
+.search-box input:focus,
+.search-box select:focus{
+    border-color:#0b7285;
+}
+
+/* ================= FORMULA GRID ================= */
+
+.formula-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:18px;
+}
+
+.formula-card{
+    background:white;
+    border-radius:18px;
+    padding:20px;
+    border:1px solid #e2e8f0;
+    box-shadow:0 5px 18px rgba(0,0,0,.05);
+    transition:.25s;
+}
+
+.formula-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 25px rgba(0,0,0,.09);
+}
+
+.formula-card h3{
+    color:#075985;
+    margin-bottom:7px;
+}
+
+.formula-card p{
+    color:#64748b;
+    font-size:14px;
+    line-height:1.6;
+    min-height:45px;
+}
+
+.formula-code{
+    display:block;
+    background:#f0fdf4;
+    color:#166534;
+    padding:9px;
+    margin:12px 0;
+    border-radius:8px;
+    font-family:Consolas,monospace;
+    font-size:13px;
+    overflow:auto;
+}
+
+.card-buttons{
+    display:flex;
+    gap:8px;
+}
+
+.btn{
+    border:none;
+    padding:10px 13px;
+    border-radius:9px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.btn-primary{
+    background:#087f5b;
+    color:white;
+}
+
+.btn-primary:hover{
+    background:#066b4d;
+}
+
+.btn-secondary{
+    background:#e8f3f8;
+    color:#075985;
+}
+
+.btn-fav{
+    background:#fff8db;
+    color:#b7791f;
+}
+
+/* ================= RECENT / FAVORITE ================= */
+
+.user-formula-section{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin:25px 0;
+}
+
+.formula-history-card,
+.formula-favorite-card{
+    background:white;
+    border:1px solid #e5eaf0;
+    border-radius:18px;
+    padding:22px;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.section-title-row{
+    margin-bottom:16px;
+}
+
+.section-title-row h2{
+    color:#075985;
+    font-size:21px;
+}
+
+.section-title-row p{
+    color:#64748b;
+    font-size:13px;
+    margin-top:5px;
+}
+
+.formula-mini-grid{
+    display:grid;
+    gap:10px;
+}
+
+.formula-mini-item{
+    background:#f8fbff;
+    border:1px solid #dce8f3;
+    border-radius:12px;
+    padding:13px;
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.formula-info{
+    cursor:pointer;
+    flex:1;
+}
+
+.formula-name{
+    color:#075985;
+    font-weight:700;
+}
+
+.formula-description{
+    color:#64748b;
+    font-size:13px;
+    margin-top:3px;
+}
+
+.formula-mini-item .formula-code{
+    display:inline-block;
+    margin:6px 0 0;
+}
+
+.favorite-btn{
+    width:38px;
+    height:38px;
+    border:1px solid #d8e2eb;
+    background:white;
+    border-radius:9px;
+    cursor:pointer;
+    font-size:20px;
+}
+
+.favorite-btn.active{
+    background:#fff7d6;
+    border-color:#f4c542;
+}
+
+.empty-formula{
+    text-align:center;
+    color:#94a3b8;
+    background:#f8fafc;
+    padding:20px;
+    border-radius:10px;
+}
+
+/* ================= CALCULATOR ================= */
+
+.calculator{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 5px 20px rgba(0,0,0,.06);
+    max-width:700px;
+    margin:auto;
+}
+
+.calculator h3{
+    color:#075985;
+    margin-bottom:15px;
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:600;
+}
+
+.input-group input,
+.input-group textarea,
+.input-group select{
+    width:100%;
+    padding:12px;
+    border:1px solid #dbe5ec;
+    border-radius:9px;
+}
+
+.result{
+    margin-top:18px;
+    padding:18px;
+    background:#ecfdf5;
+    color:#166534;
+    border-radius:12px;
+    font-weight:700;
+}
+
+/* ================= GRADE ================= */
+
+.grade-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+.grade-table th,
+.grade-table td{
+    padding:12px;
+    border-bottom:1px solid #e2e8f0;
+    text-align:center;
+}
+
+.grade-table th{
+    background:#e8f5f1;
+    color:#075985;
+}
+
+/* ================= TOOLS ================= */
+
+.tool-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.tool-card{
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 5px 20px rgba(0,0,0,.06);
+}
+
+.tool-card h3{
+    color:#075985;
+    margin-bottom:10px;
+}
+
+.tool-card p{
+    color:#64748b;
+    line-height:1.7;
+    margin-bottom:15px;
+}
+
+textarea{
+    resize:vertical;
+}
+
+/* ================= LOGIN ================= */
+
+.login-overlay{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(135deg,#075985,#087f5b);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+    padding:20px;
+}
+
+.login-box{
+    width:100%;
+    max-width:420px;
+    background:white;
+    border-radius:25px;
+    padding:35px;
+    box-shadow:0 20px 60px rgba(0,0,0,.25);
+}
+
+.login-box h1{
+    text-align:center;
+    color:#075985;
+    margin-bottom:8px;
+}
+
+.login-box>p{
+    text-align:center;
+    color:#64748b;
+    margin-bottom:25px;
+}
+
+.login-box input{
+    width:100%;
+    padding:13px;
+    border:1px solid #dbe5ec;
+    border-radius:9px;
+    margin-bottom:12px;
+}
+
+.login-box button{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:9px;
+    background:#087f5b;
+    color:white;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.login-switch{
+    text-align:center;
+    margin-top:15px;
+    color:#075985;
+    cursor:pointer;
+}
+
+.error{
+    color:#dc2626;
+    text-align:center;
+    margin-bottom:10px;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#102a43;
+    color:#d9e2ec;
+    text-align:center;
+    padding:30px 20px;
+    line-height:1.9;
+    margin-top:40px;
+}
+
+footer strong{
+    color:white;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+    header{
+        flex-direction:column;
+    }
+
+    nav{
+        justify-content:center;
+    }
+
+    .hero{
+        margin:20px 12px;
+        padding:40px 20px;
+    }
+
+    .hero h1{
+        font-size:30px;
+    }
+
+    .user-formula-section{
+        grid-template-columns:1fr;
+    }
+}
+
+/* ===== Modern Excel Illustration & Fresh Formal Palette ===== */
+.hero{
+    min-height:310px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+}
+.excel-visual{
+    width:min(680px,100%);
+    height:135px;
+    margin:0 auto 20px;
+    position:relative;
+}
+.sheet-window{
+    width:330px;
+    height:128px;
+    margin:auto;
+    background:rgba(255,255,255,.96);
+    border:1px solid #d7e6ee;
+    border-radius:15px;
+    box-shadow:0 14px 35px rgba(7,89,133,.13);
+    overflow:hidden;
+    transform:rotate(-1deg);
+}
+.sheet-top{
+    height:24px;
+    background:#eaf7f2;
+    display:flex;
+    align-items:center;
+    gap:5px;
+    padding:0 10px;
+}
+.sheet-top span{
+    width:7px;height:7px;border-radius:50%;background:#8ac7b3;
+}
+.sheet-title{
+    font-size:10px;font-weight:700;color:#075985;padding:6px 10px 4px;
+}
+.sheet-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    margin:0 9px;border-top:1px solid #dce8ef;border-left:1px solid #dce8ef;
+}
+.cell{
+    min-height:17px;padding:2px 4px;font-size:8px;text-align:center;
+    color:#475569;background:#fff;border-right:1px solid #dce8ef;border-bottom:1px solid #dce8ef;
+}
+.cell.head{background:#eef7ff;color:#1971c2;font-weight:700}
+.cell.formula{color:#087f5b;font-weight:700;background:#effcf7}
+.cell.result{color:#075985;font-weight:800;background:#edf8ff}
+.formula-orbit{
+    position:absolute;padding:8px 13px;border-radius:11px;background:#fff;
+    border:1px solid #dbe8ef;box-shadow:0 8px 22px rgba(15,76,92,.10);
+    font:700 12px Consolas,monospace;color:#087f5b;
+}
+.orbit-one{left:5%;top:8px;transform:rotate(-5deg)}
+.orbit-two{right:5%;top:15px;transform:rotate(4deg);color:#1971c2}
+.orbit-three{left:8%;bottom:2px;transform:rotate(3deg);color:#6f42c1}
+@media(max-width:600px){
+    .excel-visual{height:125px}
+    .sheet-window{width:280px}
+    .formula-orbit{font-size:10px;padding:6px 9px}
+    .orbit-one{left:0}.orbit-two{right:0}.orbit-three{left:2%}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= LOGIN ================= -->
+
+<div class="login-overlay" id="loginOverlay">
+
+    <div class="login-box">
+
+        <h1>Excel Formula Hub</h1>
+        <p id="loginSubtitle">
+            สมัครสมาชิกเพื่อเข้าใช้งานเว็บไซต์
+        </p>
+
+        <div id="errorMessage" class="error"></div>
+
+        <input
+            type="text"
+            id="username"
+            placeholder="ชื่อผู้ใช้งาน">
+
+        <input
+            type="password"
+            id="password"
+            placeholder="รหัสผ่าน">
+
+        <button onclick="submitLogin()" id="loginButton">
+            สมัครเข้าใช้งาน
+        </button>
+
+        <div
+            class="login-switch"
+            onclick="switchLoginMode()"
+            id="switchText">
+            มีบัญชีแล้ว? เข้าสู่ระบบ
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="logo">
+        Excel Formula Hub
+    </div>
+
+    <nav>
+
+        <button class="active" onclick="showSection('home',this)">
+            หน้าแรก
+        </button>
+
+        <button onclick="showSection('formulas',this)">
+            สูตร Excel
+        </button>
+
+        <button onclick="showSection('calculator',this)">
+            คำนวณ
+        </button>
+
+        <button onclick="showSection('grade',this)">
+            ตัดเกรด
+        </button>
+
+        <button onclick="showSection('files',this)">
+            รวมไฟล์ / แยกไฟล์
+        </button>
+
+        <button onclick="showSection('ai',this)">
+            อ่านไฟล์
+        </button>
+
+        <button onclick="logout()">
+            ออกจากระบบ
+        </button>
+
+    </nav>
+
+</header>
+
+
+<!-- ================= HOME ================= -->
+
+<main class="container">
+
+<section id="home" class="section active">
+
+    <div class="hero">
+<div class="excel-visual" aria-hidden="true">
+  <div class="sheet-window">
+    <div class="sheet-top"><span></span><span></span><span></span></div>
+    <div class="sheet-title">Excel Formula Hub</div>
+    <div class="sheet-grid">
+      <div class="cell head">A</div><div class="cell head">B</div><div class="cell head">C</div><div class="cell head">D</div>
+      <div class="cell">10</div><div class="cell">20</div><div class="cell">30</div><div class="cell">40</div>
+      <div class="cell">15</div><div class="cell">25</div><div class="cell">35</div><div class="cell">45</div>
+      <div class="cell formula">Σ SUM</div><div class="cell result">220</div><div class="cell">A+</div><div class="cell">✓</div>
+    </div>
+  </div>
+  <div class="formula-orbit orbit-one">=SUM()</div>
+  <div class="formula-orbit orbit-two">=IF()</div>
+  <div class="formula-orbit orbit-three">=AVERAGE()</div>
+</div>
+
+
+        <h1>
+            สูตร Excel <span>เข้าใจง่าย คำนวณได้จริง</span>
+        </h1>
+
+        <p>
+            แหล่งเรียนรู้สูตรและฟังก์ชันพื้นฐานใน Microsoft Excel
+            สำหรับครู นักเรียน นักศึกษา และผู้เริ่มต้น
+            พร้อมตัวอย่างการใช้งานและระบบคำนวณภายในเว็บไซต์
+        </p>
+
+    </div>
+
+
+    <!-- ล่าสุด / โปรด -->
+
+    <section class="user-formula-section">
+
+        <div class="formula-history-card">
+
+            <div class="section-title-row">
+
+                <h2>สูตรที่ใช้งานล่าสุด</h2>
+
+                <p>
+                    สูตรที่คุณเพิ่งเปิดหรือใช้งาน
+                </p>
+
+            </div>
+
+            <div id="recentFormulas"
+                 class="formula-mini-grid">
+
+                <div class="empty-formula">
+                    ยังไม่มีสูตรที่ใช้งานล่าสุด
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="formula-favorite-card">
+
+            <div class="section-title-row">
+
+                <h2>รายการโปรด</h2>
+
+                <p>
+                    สูตรที่บันทึกไว้สำหรับใช้งานบ่อย
+                </p>
+
+            </div>
+
+            <div id="favoriteFormulas"
+                 class="formula-mini-grid">
+
+                <div class="empty-formula">
+                    ยังไม่มีสูตรโปรด
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- แนะนำสูตร -->
+
+    <div class="section-title">
+
+        <h2>สูตร Excel ที่น่าสนใจ</h2>
+
+        <p>
+            เลือกสูตรที่ต้องการเพื่อดูรายละเอียดและคำนวณ
+        </p>
+
+    </div>
+
+    <div class="formula-grid"
+         id="homeFormulaGrid">
+    </div>
+
+</section>
+
+
+<!-- ================= FORMULAS ================= -->
+
+<section id="formulas" class="section">
+
+    <div class="section-title">
+
+        <h2>ค้นหาสูตร Excel</h2>
+
+        <p>
+            เลือกหรือค้นหาสูตรที่ต้องการ
+        </p>
+
+    </div>
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="searchFormula"
+            placeholder="ค้นหาชื่อสูตร เช่น SUM, IF, VLOOKUP..."
+            oninput="renderFormulas()">
+
+    </div>
+
+    <div
+        class="formula-grid"
+        id="formulaGrid">
+    </div>
+
+</section>
+
+
+<!-- ================= CALCULATOR ================= -->
+
+<section id="calculator" class="section">
+
+    <div class="section-title">
+
+        <h2>ระบบคำนวณสูตร Excel</h2>
+
+        <p>
+            เลือกสูตรและกรอกข้อมูลเพื่อคำนวณ
+        </p>
+
+    </div>
+
+    <div class="calculator">
+
+        <h3 id="calculatorTitle">
+            เลือกสูตรที่ต้องการคำนวณ
+        </h3>
+
+        <div class="input-group">
+
+            <label>
+                สูตร
+            </label>
+
+            <select
+                id="calculatorFormula"
+                onchange="loadCalculator()">
+
+                <option value="">
+                    -- เลือกสูตร --
+                </option>
+
+            </select>
+
+        </div>
+
+        <div id="calculatorInputs">
+        </div>
+
+        <button
+            class="btn btn-primary"
+            onclick="calculateFormula()">
+
+            คำนวณ
+
+        </button>
+
+        <div
+            class="result"
+            id="calculatorResult">
+
+            ผลลัพธ์จะแสดงที่นี่
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= GRADE ================= -->
+
+<section id="grade" class="section">
+
+    <div class="section-title">
+
+        <h2>ระบบตัดเกรด</h2>
+
+        <p>
+            คำนวณคะแนนและแสดงเกรดอัตโนมัติ
+        </p>
+
+    </div>
+
+    <div class="calculator">
+
+        <div class="input-group">
+
+            <label>
+                คะแนน
+            </label>
+
+            <input
+                type="number"
+                id="score"
+                min="0"
+                max="100"
+                placeholder="กรอกคะแนน 0 - 100">
+
+        </div>
+
+        <button
+            class="btn btn-primary"
+            onclick="calculateGrade()">
+
+            ตัดเกรด
+
+        </button>
+
+        <div
+            class="result"
+            id="gradeResult">
+
+            ผลการตัดเกรดจะแสดงที่นี่
+
+        </div>
+
+        <table class="grade-table">
+
+            <tr>
+                <th>คะแนน</th>
+                <th>เกรด</th>
+            </tr>
+
+            <tr><td>80 - 100</td><td>A</td></tr>
+            <tr><td>75 - 79</td><td>B+</td></tr>
+            <tr><td>70 - 74</td><td>B</td></tr>
+            <tr><td>65 - 69</td><td>C+</td></tr>
+            <tr><td>60 - 64</td><td>C</td></tr>
+            <tr><td>55 - 59</td><td>D+</td></tr>
+            <tr><td>50 - 54</td><td>D</td></tr>
+            <tr><td>0 - 49</td><td>F</td></tr>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FILES ================= -->
+
+<section id="files" class="section">
+
+    <div class="section-title">
+
+        <h2>จัดการไฟล์</h2>
+
+        <p>
+            เครื่องมือสำหรับรวมข้อความและแยกข้อมูลจากไฟล์
+        </p>
+
+    </div>
+
+    <div class="tool-grid">
+
+        <div class="tool-card">
+
+            <h3>รวมข้อความหลายไฟล์</h3>
+
+            <p>
+                เลือกไฟล์ข้อความหลายไฟล์
+                แล้วรวมเนื้อหาเข้าด้วยกัน
+            </p>
+
+            <input
+                type="file"
+                id="mergeFiles"
+                multiple>
+
+            <br><br>
+
+            <button
+                class="btn btn-primary"
+                onclick="mergeTextFiles()">
+
+                รวมไฟล์
+
+            </button>
+
+            <textarea
+                id="mergeResult"
+                rows="8"
+                style="width:100%;margin-top:15px"
+                placeholder="ผลลัพธ์จะแสดงที่นี่">
+            </textarea>
+
+        </div>
+
+
+        <div class="tool-card">
+
+            <h3>แยกข้อความ</h3>
+
+            <p>
+                แยกข้อความออกเป็นส่วน ๆ
+                โดยใช้บรรทัดเป็นตัวแบ่ง
+            </p>
+
+            <textarea
+                id="splitText"
+                rows="8"
+                placeholder="วางข้อความที่ต้องการแยก">
+            </textarea>
+
+            <br><br>
+
+            <button
+                class="btn btn-primary"
+                onclick="splitText()">
+
+                แยกข้อความ
+
+            </button>
+
+            <textarea
+                id="splitResult"
+                rows="8"
+                style="width:100%;margin-top:15px"
+                placeholder="ผลลัพธ์">
+            </textarea>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= AI ================= -->
+
+<section id="ai" class="section">
+
+    <div class="section-title">
+
+        <h2>อ่านข้อความจากไฟล์</h2>
+
+        <p>
+            นำข้อความจากไฟล์มาแสดงเพื่ออ่านและนำไปวิเคราะห์ต่อ
+        </p>
+
+    </div>
+
+    <div class="tool-card">
+
+        <input
+            type="file"
+            id="textFile"
+            accept=".txt,.csv">
+
+        <br><br>
+
+        <button
+            class="btn btn-primary"
+            onclick="readTextFile()">
+
+            อ่านไฟล์
+
+        </button>
+
+        <br><br>
+
+        <textarea
+            id="aiText"
+            rows="15"
+            style="width:100%"
+            placeholder="ข้อความจากไฟล์จะแสดงที่นี่">
+        </textarea>
+
+        <br><br>
+
+        <button
+            class="btn btn-secondary"
+            onclick="summarizeText()">
+
+            สรุปข้อความเบื้องต้น
+
+        </button>
+
+        <div
+            class="result"
+            id="summaryResult">
+
+            ผลสรุปจะแสดงที่นี่
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <strong>© 2026 Excel Formula Hub</strong>
+
+    <br>
+
+    Created/Developed by นางสาวพัชรีพร ข้างน้อย
+
+    <br>
+
+    สาขาคอมพิวเตอร์ศึกษา
+
+    <br>
+
+    มหาวิทยาลัยราชภัฏศรีสะเกษ
+
+    <br>
+
+    สงวนลิขสิทธิ์ เว็บไซต์นี้เป็นผลงานเพื่อการศึกษา
+    และไม่ใช่เว็บไซต์อย่างเป็นทางการของ Microsoft
+
+</footer>
+
+
+<script>
+
+/* ==================================================
+   ข้อมูลสูตร
+================================================== */
+
+const formulas = [
+{
+    id:"SUM",
+    name:"SUM - หาผลรวมของตัวเลข",
+    description:"หาผลรวมของตัวเลข",
+    code:"=SUM(B2:B10)",
+    type:"sum"
+},
+{
+    id:"AVERAGE",
+    name:"AVERAGE - หาค่าเฉลี่ย",
+    description:"หาค่าเฉลี่ย",
+    code:"=AVERAGE(B2:B10)",
+    type:"average"
+},
+{
+    id:"MAX",
+    name:"MAX - หาค่าสูงสุด",
+    description:"หาค่าสูงสุด",
+    code:"=MAX(B2:B10)",
+    type:"max"
+},
+{
+    id:"MIN",
+    name:"MIN - หาค่าต่ำสุด",
+    description:"หาค่าต่ำสุด",
+    code:"=MIN(B2:B10)",
+    type:"min"
+},
+{
+    id:"COUNT",
+    name:"COUNT - นับจำนวนเซลล์ที่เป็นตัวเลข",
+    description:"นับจำนวนเซลล์ที่เป็นตัวเลข",
+    code:"=COUNT(B2:B10)",
+    type:"count"
+},
+{
+    id:"COUNTA",
+    name:"COUNTA - นับจำนวนเซลล์ที่มีข้อมูล",
+    description:"นับจำนวนเซลล์ที่มีข้อมูล",
+    code:"=COUNTA(B2:B10)",
+    type:"counta"
+},
+{
+    id:"COUNTBLANK",
+    name:"COUNTBLANK - นับจำนวนเซลล์ว่าง",
+    description:"นับจำนวนเซลล์ว่าง",
+    code:"=COUNTBLANK(B2:B10)",
+    type:"countblank"
+},
+{
+    id:"IF",
+    name:"IF - ตรวจสอบเงื่อนไข",
+    description:"ตรวจสอบเงื่อนไข",
+    code:"=IF(B2>=50,\"ผ่าน\",\"ไม่ผ่าน\")",
+    type:"if"
+},
+{
+    id:"IFS",
+    name:"IFS - ตรวจสอบหลายเงื่อนไข",
+    description:"ตรวจสอบหลายเงื่อนไข",
+    code:"=IFS(B2>=80,\"A\",B2>=70,\"B\",B2>=60,\"C\",TRUE,\"F\")",
+    type:"ifs"
+},
+{
+    id:"AND",
+    name:"AND - ตรวจสอบว่าทุกเงื่อนไขเป็นจริง",
+    description:"ตรวจสอบว่าทุกเงื่อนไขเป็นจริง",
+    code:"=AND(B2>=50,C2>=50)",
+    type:"and"
+},
+{
+    id:"OR",
+    name:"OR - ตรวจสอบว่ามีอย่างน้อยหนึ่งเงื่อนไขเป็นจริง",
+    description:"ตรวจสอบว่ามีอย่างน้อยหนึ่งเงื่อนไขเป็นจริง",
+    code:"=OR(B2>=50,C2>=50)",
+    type:"or"
+},
+{
+    id:"NOT",
+    name:"NOT - กลับค่าความจริง",
+    description:"กลับค่าความจริง",
+    code:"=NOT(B2>50)",
+    type:"not"
+},
+{
+    id:"SUMIF",
+    name:"SUMIF - หาผลรวมตามเงื่อนไข",
+    description:"หาผลรวมตามเงื่อนไข",
+    code:"=SUMIF(A2:A10,\">50\",B2:B10)",
+    type:"sumif"
+},
+{
+    id:"SUMIFS",
+    name:"SUMIFS - หาผลรวมหลายเงื่อนไข",
+    description:"หาผลรวมหลายเงื่อนไข",
+    code:"=SUMIFS(C2:C10,A2:A10,\"ผ่าน\",B2:B10,\">=50\")",
+    type:"sumifs"
+},
+{
+    id:"COUNTIF",
+    name:"COUNTIF - นับข้อมูลตามเงื่อนไข",
+    description:"นับข้อมูลตามเงื่อนไข",
+    code:"=COUNTIF(A2:A10,\"ผ่าน\")",
+    type:"countif"
+},
+{
+    id:"COUNTIFS",
+    name:"COUNTIFS - นับข้อมูลหลายเงื่อนไข",
+    description:"นับข้อมูลหลายเงื่อนไข",
+    code:"=COUNTIFS(A2:A10,\"ผ่าน\",B2:B10,\">=50\")",
+    type:"countifs"
+},
+{
+    id:"AVERAGEIF",
+    name:"AVERAGEIF - หาค่าเฉลี่ยตามเงื่อนไข",
+    description:"หาค่าเฉลี่ยตามเงื่อนไข",
+    code:"=AVERAGEIF(A2:A10,\">=50\",B2:B10)",
+    type:"averageif"
+},
+{
+    id:"AVERAGEIFS",
+    name:"AVERAGEIFS - หาค่าเฉลี่ยหลายเงื่อนไข",
+    description:"หาค่าเฉลี่ยหลายเงื่อนไข",
+    code:"=AVERAGEIFS(C2:C10,A2:A10,\"ผ่าน\",B2:B10,\">=50\")",
+    type:"averageifs"
+},
+{
+    id:"ROUND",
+    name:"ROUND - ปัดเศษตามจำนวนตำแหน่ง",
+    description:"ปัดเศษตามจำนวนตำแหน่ง",
+    code:"=ROUND(B2,2)",
+    type:"round"
+},
+{
+    id:"ROUNDUP",
+    name:"ROUNDUP - ปัดเศษขึ้น",
+    description:"ปัดเศษขึ้น",
+    code:"=ROUNDUP(B2,2)",
+    type:"roundup"
+},
+{
+    id:"ROUNDDOWN",
+    name:"ROUNDDOWN - ปัดเศษลง",
+    description:"ปัดเศษลง",
+    code:"=ROUNDDOWN(B2,2)",
+    type:"rounddown"
+},
+{
+    id:"INT",
+    name:"INT - ตัดทศนิยมลง",
+    description:"ตัดทศนิยมลง",
+    code:"=INT(B2)",
+    type:"int"
+},
+{
+    id:"TRUNC",
+    name:"TRUNC - ตัดทศนิยมโดยไม่ปัด",
+    description:"ตัดทศนิยมโดยไม่ปัด",
+    code:"=TRUNC(B2,2)",
+    type:"trunc"
+},
+{
+    id:"ABS",
+    name:"ABS - หาค่าสัมบูรณ์",
+    description:"หาค่าสัมบูรณ์",
+    code:"=ABS(B2)",
+    type:"abs"
+},
+{
+    id:"MOD",
+    name:"MOD - หาเศษจากการหาร",
+    description:"หาเศษจากการหาร",
+    code:"=MOD(B2,3)",
+    type:"mod"
+},
+{
+    id:"POWER",
+    name:"POWER - ยกกำลัง",
+    description:"ยกกำลัง",
+    code:"=POWER(B2,2)",
+    type:"power"
+},
+{
+    id:"SQRT",
+    name:"SQRT - หารากที่สอง",
+    description:"หารากที่สอง",
+    code:"=SQRT(B2)",
+    type:"sqrt"
+},
+{
+    id:"PRODUCT",
+    name:"PRODUCT - คูณตัวเลขหลายค่า",
+    description:"คูณตัวเลขหลายค่า",
+    code:"=PRODUCT(B2:B10)",
+    type:"product"
+},
+{
+    id:"QUOTIENT",
+    name:"QUOTIENT - หาผลหารจำนวนเต็ม",
+    description:"หาผลหารจำนวนเต็ม",
+    code:"=QUOTIENT(B2,C2)",
+    type:"quotient"
+},
+{
+    id:"SUMPRODUCT",
+    name:"SUMPRODUCT - คูณข้อมูลเป็นคู่แล้วหาผลรวม",
+    description:"คูณข้อมูลเป็นคู่แล้วหาผลรวม",
+    code:"=SUMPRODUCT(B2:B5,C2:C5)",
+    type:"sumproduct"
+},
+{
+    id:"RAND",
+    name:"RAND - สุ่มเลขทศนิยม 0 ถึง 1",
+    description:"สุ่มเลขทศนิยม 0 ถึง 1",
+    code:"=RAND()",
+    type:"rand"
+},
+{
+    id:"RANDBETWEEN",
+    name:"RANDBETWEEN - สุ่มเลขระหว่างค่าที่กำหนด",
+    description:"สุ่มเลขระหว่างค่าที่กำหนด",
+    code:"=RANDBETWEEN(1,100)",
+    type:"randbetween"
+},
+{
+    id:"PI",
+    name:"PI - ค่าพาย",
+    description:"ค่าพาย",
+    code:"=PI()",
+    type:"pi"
+},
+{
+    id:"MEDIAN",
+    name:"MEDIAN - หาค่ามัธยฐาน",
+    description:"หาค่ามัธยฐาน",
+    code:"=MEDIAN(B2:B10)",
+    type:"median"
+},
+{
+    id:"MODE.SNGL",
+    name:"MODE.SNGL - หาค่าที่เกิดบ่อยที่สุด",
+    description:"หาค่าที่เกิดบ่อยที่สุด",
+    code:"=MODE.SNGL(B2:B10)",
+    type:"mode"
+},
+{
+    id:"LARGE",
+    name:"LARGE - หาค่าลำดับที่มากที่สุด",
+    description:"หาค่าลำดับที่มากที่สุด",
+    code:"=LARGE(B2:B10,2)",
+    type:"large"
+},
+{
+    id:"SMALL",
+    name:"SMALL - หาค่าลำดับที่น้อยที่สุด",
+    description:"หาค่าลำดับที่น้อยที่สุด",
+    code:"=SMALL(B2:B10,2)",
+    type:"small"
+},
+{
+    id:"RANK.EQ",
+    name:"RANK.EQ - จัดอันดับตัวเลข",
+    description:"จัดอันดับตัวเลข",
+    code:"=RANK.EQ(B2,B2:B10)",
+    type:"rank"
+},
+{
+    id:"PERCENTILE.INC",
+    name:"PERCENTILE.INC - หาค่าเปอร์เซ็นไทล์",
+    description:"หาค่าเปอร์เซ็นไทล์",
+    code:"=PERCENTILE.INC(B2:B10,0.75)",
+    type:"percentile"
+},
+{
+    id:"QUARTILE.INC",
+    name:"QUARTILE.INC - หาควอไทล์",
+    description:"หาควอไทล์",
+    code:"=QUARTILE.INC(B2:B10,1)",
+    type:"quartile"
+},
+{
+    id:"STDEV.S",
+    name:"STDEV.S - ส่วนเบี่ยงเบนมาตรฐานตัวอย่าง",
+    description:"ส่วนเบี่ยงเบนมาตรฐานตัวอย่าง",
+    code:"=STDEV.S(B2:B10)",
+    type:"stdev"
+},
+{
+    id:"VAR.S",
+    name:"VAR.S - ความแปรปรวนตัวอย่าง",
+    description:"ความแปรปรวนตัวอย่าง",
+    code:"=VAR.S(B2:B10)",
+    type:"var"
+},
+{
+    id:"LEFT",
+    name:"LEFT - ดึงข้อความจากด้านซ้าย",
+    description:"ดึงข้อความจากด้านซ้าย",
+    code:"=LEFT(A2,5)",
+    type:"left"
+},
+{
+    id:"RIGHT",
+    name:"RIGHT - ดึงข้อความจากด้านขวา",
+    description:"ดึงข้อความจากด้านขวา",
+    code:"=RIGHT(A2,5)",
+    type:"right"
+},
+{
+    id:"MID",
+    name:"MID - ดึงข้อความจากตำแหน่งที่กำหนด",
+    description:"ดึงข้อความจากตำแหน่งที่กำหนด",
+    code:"=MID(A2,2,5)",
+    type:"mid"
+},
+{
+    id:"LEN",
+    name:"LEN - นับจำนวนตัวอักษร",
+    description:"นับจำนวนตัวอักษร",
+    code:"=LEN(A2)",
+    type:"len"
+},
+{
+    id:"TRIM",
+    name:"TRIM - ลบช่องว่างส่วนเกิน",
+    description:"ลบช่องว่างส่วนเกิน",
+    code:"=TRIM(A2)",
+    type:"trim"
+},
+{
+    id:"UPPER",
+    name:"UPPER - เปลี่ยนข้อความเป็นตัวพิมพ์ใหญ่",
+    description:"เปลี่ยนข้อความเป็นตัวพิมพ์ใหญ่",
+    code:"=UPPER(A2)",
+    type:"upper"
+},
+{
+    id:"LOWER",
+    name:"LOWER - เปลี่ยนข้อความเป็นตัวพิมพ์เล็ก",
+    description:"เปลี่ยนข้อความเป็นตัวพิมพ์เล็ก",
+    code:"=LOWER(A2)",
+    type:"lower"
+},
+{
+    id:"PROPER",
+    name:"PROPER - ขึ้นต้นคำด้วยตัวพิมพ์ใหญ่",
+    description:"ขึ้นต้นคำด้วยตัวพิมพ์ใหญ่",
+    code:"=PROPER(A2)",
+    type:"proper"
+},
+{
+    id:"CONCAT",
+    name:"CONCAT - รวมข้อความหลายส่วน",
+    description:"รวมข้อความหลายส่วน",
+    code:"=CONCAT(A2,B2)",
+    type:"concat"
+},
+{
+    id:"CONCATENATE",
+    name:"CONCATENATE - รวมข้อความแบบเดิม",
+    description:"รวมข้อความแบบเดิม",
+    code:"=CONCATENATE(A2,\" \",B2)",
+    type:"concat"
+},
+{
+    id:"TEXTJOIN",
+    name:"TEXTJOIN - รวมข้อความพร้อมตัวคั่น",
+    description:"รวมข้อความพร้อมตัวคั่น",
+    code:"=TEXTJOIN(\", \",TRUE,A2:A5)",
+    type:"textjoin"
+},
+{
+    id:"TEXT",
+    name:"TEXT - จัดรูปแบบตัวเลขหรือวันที่เป็นข้อความ",
+    description:"จัดรูปแบบตัวเลขหรือวันที่เป็นข้อความ",
+    code:"=TEXT(B2,\"0.00\")",
+    type:"text"
+},
+{
+    id:"FIND",
+    name:"FIND - ค้นหาตำแหน่งข้อความแบบตรงตัว",
+    description:"ค้นหาตำแหน่งข้อความแบบตรงตัว",
+    code:"=FIND(\"a\",A2)",
+    type:"find"
+},
+{
+    id:"SEARCH",
+    name:"SEARCH - ค้นหาตำแหน่งข้อความ",
+    description:"ค้นหาตำแหน่งข้อความ",
+    code:"=SEARCH(\"a\",A2)",
+    type:"search"
+},
+{
+    id:"SUBSTITUTE",
+    name:"SUBSTITUTE - แทนที่ข้อความ",
+    description:"แทนที่ข้อความ",
+    code:"=SUBSTITUTE(A2,\"เก่า\",\"ใหม่\")",
+    type:"substitute"
+},
+{
+    id:"REPLACE",
+    name:"REPLACE - แทนที่ข้อความตามตำแหน่ง",
+    description:"แทนที่ข้อความตามตำแหน่ง",
+    code:"=REPLACE(A2,2,3,\"ABC\")",
+    type:"replace"
+},
+{
+    id:"EXACT",
+    name:"EXACT - เปรียบเทียบข้อความแบบตรงตัว",
+    description:"เปรียบเทียบข้อความแบบตรงตัว",
+    code:"=EXACT(A2,B2)",
+    type:"exact"
+},
+{
+    id:"REPT",
+    name:"REPT - ทำซ้ำข้อความ",
+    description:"ทำซ้ำข้อความ",
+    code:"=REPT(\"*\",5)",
+    type:"rept"
+},
+{
+    id:"CHAR",
+    name:"CHAR - แปลงรหัสตัวเลขเป็นอักขระ",
+    description:"แปลงรหัสตัวเลขเป็นอักขระ",
+    code:"=CHAR(65)",
+    type:"char"
+},
+{
+    id:"CODE",
+    name:"CODE - หารหัสตัวเลขของอักขระแรก",
+    description:"หารหัสตัวเลขของอักขระแรก",
+    code:"=CODE(A2)",
+    type:"code"
+},
+{
+    id:"TODAY",
+    name:"TODAY - แสดงวันที่ปัจจุบัน",
+    description:"แสดงวันที่ปัจจุบัน",
+    code:"=TODAY()",
+    type:"today"
+},
+{
+    id:"NOW",
+    name:"NOW - แสดงวันที่และเวลาปัจจุบัน",
+    description:"แสดงวันที่และเวลาปัจจุบัน",
+    code:"=NOW()",
+    type:"now"
+},
+{
+    id:"DATE",
+    name:"DATE - สร้างวันที่จากปี เดือน วัน",
+    description:"สร้างวันที่จากปี เดือน วัน",
+    code:"=DATE(2026,8,28)",
+    type:"date"
+},
+{
+    id:"YEAR",
+    name:"YEAR - ดึงปีจากวันที่",
+    description:"ดึงปีจากวันที่",
+    code:"=YEAR(A2)",
+    type:"year"
+},
+{
+    id:"MONTH",
+    name:"MONTH - ดึงเดือนจากวันที่",
+    description:"ดึงเดือนจากวันที่",
+    code:"=MONTH(A2)",
+    type:"month"
+},
+{
+    id:"DAY",
+    name:"DAY - ดึงวันจากวันที่",
+    description:"ดึงวันจากวันที่",
+    code:"=DAY(A2)",
+    type:"day"
+},
+{
+    id:"TIME",
+    name:"TIME - สร้างเวลาจากชั่วโมง นาที วินาที",
+    description:"สร้างเวลาจากชั่วโมง นาที วินาที",
+    code:"=TIME(10,30,0)",
+    type:"time"
+},
+{
+    id:"WEEKDAY",
+    name:"WEEKDAY - หาวันในสัปดาห์",
+    description:"หาวันในสัปดาห์",
+    code:"=WEEKDAY(A2,2)",
+    type:"weekday"
+},
+{
+    id:"EDATE",
+    name:"EDATE - เลื่อนเดือนไปตามจำนวนเดือน",
+    description:"เลื่อนเดือนไปตามจำนวนเดือน",
+    code:"=EDATE(A2,3)",
+    type:"edate"
+},
+{
+    id:"EOMONTH",
+    name:"EOMONTH - หาวันสุดท้ายของเดือน",
+    description:"หาวันสุดท้ายของเดือน",
+    code:"=EOMONTH(A2,0)",
+    type:"eomonth"
+},
+{
+    id:"DAYS",
+    name:"DAYS - หาจำนวนวันระหว่างวันที่",
+    description:"หาจำนวนวันระหว่างวันที่",
+    code:"=DAYS(B2,A2)",
+    type:"days"
+},
+{
+    id:"DATEDIF",
+    name:"DATEDIF - คำนวณความต่างระหว่างวันที่",
+    description:"คำนวณความต่างระหว่างวันที่",
+    code:"=DATEDIF(A2,B2,\"Y\")",
+    type:"datedif"
+},
+{
+    id:"VLOOKUP",
+    name:"VLOOKUP - ค้นหาข้อมูลในแนวตั้ง",
+    description:"ค้นหาข้อมูลในแนวตั้ง",
+    code:"=VLOOKUP(A2,A1:D10,2,FALSE)",
+    type:"vlookup"
+},
+{
+    id:"HLOOKUP",
+    name:"HLOOKUP - ค้นหาข้อมูลในแนวนอน",
+    description:"ค้นหาข้อมูลในแนวนอน",
+    code:"=HLOOKUP(A2,A1:J4,2,FALSE)",
+    type:"hlookup"
+},
+{
+    id:"XLOOKUP",
+    name:"XLOOKUP - ค้นหาข้อมูลแบบยืดหยุ่น",
+    description:"ค้นหาข้อมูลแบบยืดหยุ่น",
+    code:"=XLOOKUP(A2,B2:B10,C2:C10,\"ไม่พบข้อมูล\")",
+    type:"xlookup"
+},
+{
+    id:"INDEX",
+    name:"INDEX - คืนค่าข้อมูลตามตำแหน่ง",
+    description:"คืนค่าข้อมูลตามตำแหน่ง",
+    code:"=INDEX(B2:B10,3)",
+    type:"index"
+},
+{
+    id:"MATCH",
+    name:"MATCH - หาตำแหน่งของข้อมูล",
+    description:"หาตำแหน่งของข้อมูล",
+    code:"=MATCH(A2,B2:B10,0)",
+    type:"match"
+},
+{
+    id:"CHOOSE",
+    name:"CHOOSE - เลือกค่าตามหมายเลขลำดับ",
+    description:"เลือกค่าตามหมายเลขลำดับ",
+    code:"=CHOOSE(B2,\"แดง\",\"เขียว\",\"น้ำเงิน\")",
+    type:"choose"
+},
+{
+    id:"UNIQUE",
+    name:"UNIQUE - ดึงรายการที่ไม่ซ้ำ",
+    description:"ดึงรายการที่ไม่ซ้ำ",
+    code:"=UNIQUE(A2:A10)",
+    type:"unique"
+},
+{
+    id:"FILTER",
+    name:"FILTER - กรองข้อมูลตามเงื่อนไข",
+    description:"กรองข้อมูลตามเงื่อนไข",
+    code:"=FILTER(A2:B10,B2:B10>=50)",
+    type:"filter"
+},
+{
+    id:"SORT",
+    name:"SORT - เรียงข้อมูล",
+    description:"เรียงข้อมูล",
+    code:"=SORT(A2:A10)",
+    type:"sort"
+},
+{
+    id:"SORTBY",
+    name:"SORTBY - เรียงข้อมูลโดยอ้างอิงช่วงอื่น",
+    description:"เรียงข้อมูลโดยอ้างอิงช่วงอื่น",
+    code:"=SORTBY(A2:A10,B2:B10,1)",
+    type:"sortby"
+},
+{
+    id:"TRANSPOSE",
+    name:"TRANSPOSE - สลับแถวและคอลัมน์",
+    description:"สลับแถวและคอลัมน์",
+    code:"=TRANSPOSE(A2:C3)",
+    type:"transpose"
+},
+{
+    id:"IFERROR",
+    name:"IFERROR - กำหนดผลลัพธ์เมื่อเกิดข้อผิดพลาด",
+    description:"กำหนดผลลัพธ์เมื่อเกิดข้อผิดพลาด",
+    code:"=IFERROR(A2/B2,0)",
+    type:"iferror"
+},
+{
+    id:"ISNUMBER",
+    name:"ISNUMBER - ตรวจสอบว่าเป็นตัวเลขหรือไม่",
+    description:"ตรวจสอบว่าเป็นตัวเลขหรือไม่",
+    code:"=ISNUMBER(A2)",
+    type:"isnumber"
+},
+{
+    id:"ISTEXT",
+    name:"ISTEXT - ตรวจสอบว่าเป็นข้อความหรือไม่",
+    description:"ตรวจสอบว่าเป็นข้อความหรือไม่",
+    code:"=ISTEXT(A2)",
+    type:"istext"
+},
+{
+    id:"ISBLANK",
+    name:"ISBLANK - ตรวจสอบว่าเซลล์ว่างหรือไม่",
+    description:"ตรวจสอบว่าเซลล์ว่างหรือไม่",
+    code:"=ISBLANK(A2)",
+    type:"isblank"
+},
+{
+    id:"ISERROR",
+    name:"ISERROR - ตรวจสอบว่ามีข้อผิดพลาดหรือไม่",
+    description:"ตรวจสอบว่ามีข้อผิดพลาดหรือไม่",
+    code:"=ISERROR(A2/B2)",
+    type:"iserror"
+},
+{
+    id:"N",
+    name:"N - แปลงข้อมูลเป็นตัวเลข",
+    description:"แปลงข้อมูลเป็นตัวเลข",
+    code:"=N(A2)",
+    type:"n"
+},
+{
+    id:"SIGN",
+    name:"SIGN - ตรวจสอบเครื่องหมายของตัวเลข",
+    description:"ตรวจสอบเครื่องหมายของตัวเลข",
+    code:"=SIGN(B2)",
+    type:"sign"
+},
+{
+    id:"DEGREES",
+    name:"DEGREES - แปลงเรเดียนเป็นองศา",
+    description:"แปลงเรเดียนเป็นองศา",
+    code:"=DEGREES(B2)",
+    type:"degrees"
+},
+{
+    id:"RADIANS",
+    name:"RADIANS - แปลงองศาเป็นเรเดียน",
+    description:"แปลงองศาเป็นเรเดียน",
+    code:"=RADIANS(B2)",
+    type:"radians"
+},
+{
+    id:"SIN",
+    name:"SIN - คำนวณค่าไซน์",
+    description:"คำนวณค่าไซน์",
+    code:"=SIN(B2)",
+    type:"sin"
+},
+{
+    id:"COS",
+    name:"COS - คำนวณค่าโคไซน์",
+    description:"คำนวณค่าโคไซน์",
+    code:"=COS(B2)",
+    type:"cos"
+},
+{
+    id:"TAN",
+    name:"TAN - คำนวณค่าแทนเจนต์",
+    description:"คำนวณค่าแทนเจนต์",
+    code:"=TAN(B2)",
+    type:"tan"
+},
+{
+    id:"DISTANCE",
+    name:"DISTANCE - วัดระยะห่างระหว่างพิกัด",
+    description:"วัดระยะห่างระหว่างพิกัด",
+    code:"=SQRT((X2-X1)^2+(Y2-Y1)^2)",
+    type:"distance"
+}
+];
+
+
+/* ==================================================
+   LOGIN
+================================================== */
+
+let loginMode = "register";
+
+function switchLoginMode(){
+
+    if(loginMode === "register"){
+
+        loginMode = "login";
+
+        document.getElementById("loginSubtitle")
+        .textContent = "เข้าสู่ระบบเพื่อใช้งานเว็บไซต์";
+
+        document.getElementById("loginButton")
+        .textContent = "เข้าสู่ระบบ";
+
+        document.getElementById("switchText")
+        .textContent = "ยังไม่มีบัญชี? สมัครเข้าใช้งาน";
+
+    }else{
+
+        loginMode = "register";
+
+        document.getElementById("loginSubtitle")
+        .textContent = "สมัครสมาชิกเพื่อเข้าใช้งานเว็บไซต์";
+
+        document.getElementById("loginButton")
+        .textContent = "สมัครเข้าใช้งาน";
+
+        document.getElementById("switchText")
+        .textContent = "มีบัญชีแล้ว? เข้าสู่ระบบ";
+
+    }
+
+}
+
+
+function submitLogin(){
+
+    const username =
+        document.getElementById("username").value.trim();
+
+    const password =
+        document.getElementById("password").value.trim();
+
+    const error =
+        document.getElementById("errorMessage");
+
+    error.textContent = "";
+
+    if(!username || !password){
+
+        error.textContent =
+            "กรุณากรอกชื่อผู้ใช้งานและรหัสผ่าน";
+
+        return;
+
+    }
+
+    if(password.length < 4){
+
+        error.textContent =
+            "รหัสผ่านต้องมีอย่างน้อย 4 ตัวอักษร";
+
+        return;
+
+    }
+
+    if(loginMode === "register"){
+
+        localStorage.setItem(
+            "excelHubUser",
+            JSON.stringify({
+                username:username,
+                password:password
+            })
+        );
+
+        localStorage.setItem(
+            "excelHubLoggedIn",
+            "true"
+        );
+
+        document.getElementById("loginOverlay")
+        .style.display="none";
+
+    }else{
+
+        const saved =
+            JSON.parse(
+                localStorage.getItem("excelHubUser")
+            );
+
+        if(
+            saved &&
+            saved.username === username &&
+            saved.password === password
+        ){
+
+            localStorage.setItem(
+                "excelHubLoggedIn",
+                "true"
+            );
+
+            document.getElementById("loginOverlay")
+            .style.display="none";
+
+        }else{
+
+            error.textContent =
+                "ชื่อผู้ใช้งานหรือรหัสผ่านไม่ถูกต้อง";
+
+        }
+
+    }
+
+}
+
+
+function logout(){
+
+    localStorage.removeItem("excelHubLoggedIn");
+
+    document.getElementById("loginOverlay")
+    .style.display="flex";
+
+}
+
+
+/* ==================================================
+   NAVIGATION
+================================================== */
+
+function showSection(id,button){
+
+    document.querySelectorAll(".section")
+    .forEach(section=>{
+        section.classList.remove("active");
+    });
+
+    document.getElementById(id)
+    .classList.add("active");
+
+    document.querySelectorAll("nav button")
+    .forEach(btn=>{
+        btn.classList.remove("active");
+    });
+
+    if(button){
+        button.classList.add("active");
+    }
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+
+/* ==================================================
+   FORMULA CARD
+================================================== */
+
+function formulaCard(formula){
+
+    const favorite =
+        isFavorite(formula.id);
+
+    return `
+
+    <div class="formula-card">
+
+        <h3>
+            ${formula.name}
+        </h3>
+
+        <p>
+            ${formula.description}
+        </p>
+
+        <span class="formula-code">
+            ${formula.code}
+        </span>
+
+        <div class="card-buttons">
+
+            <button
+                class="btn btn-primary"
+                onclick="useFormula('${formula.id}')">
+
+                คำนวณ
+
+            </button>
+
+            <button
+                class="btn btn-fav"
+                onclick="toggleFavoriteById('${formula.id}')">
+
+                ${favorite ? "★ โปรด" : "☆ โปรด"}
+
+            </button>
+
+        </div>
+
+    </div>
+
+    `;
+
+}
+
+
+/* ==================================================
+   RENDER FORMULAS
+================================================== */
+
+function renderFormulas(){
+
+    const grid =
+        document.getElementById("formulaGrid");
+
+    const search =
+        document.getElementById("searchFormula")
+        .value
+        .toLowerCase();
+
+    const result =
+        formulas.filter(formula=>
+            formula.name.toLowerCase().includes(search) ||
+            formula.description.toLowerCase().includes(search) ||
+            formula.code.toLowerCase().includes(search)
+        );
+
+    grid.innerHTML =
+        result.map(formulaCard).join("");
+
+}
+
+
+function renderHomeFormulas(){
+
+    const grid =
+        document.getElementById("homeFormulaGrid");
+
+    grid.innerHTML =
+        formulas
+        .slice(0,6)
+        .map(formulaCard)
+        .join("");
+
+}
+
+
+/* ==================================================
+   FAVORITE
+================================================== */
+
+function getFavorites(){
+
+    return JSON.parse(
+        localStorage.getItem("excelHubFavorites") || "[]"
+    );
+
+}
+
+
+function isFavorite(id){
+
+    return getFavorites()
+        .some(item=>item.id===id);
+
+}
+
+
+function toggleFavoriteById(id){
+
+    const formula =
+        formulas.find(item=>item.id===id);
+
+    if(!formula) return;
+
+    let favorites =
+        getFavorites();
+
+    const index =
+        favorites.findIndex(
+            item=>item.id===id
+        );
+
+    if(index>=0){
+
+        favorites.splice(index,1);
+
+    }else{
+
+        favorites.unshift(formula);
+
+    }
+
+    localStorage.setItem(
+        "excelHubFavorites",
+        JSON.stringify(favorites)
+    );
+
+    renderFormulas();
+    renderHomeFormulas();
+    renderFavoriteFormulas();
+
+}
+
+
+function renderFavoriteFormulas(){
+
+    const container =
+        document.getElementById("favoriteFormulas");
+
+    const favorites =
+        getFavorites();
+
+    if(!favorites.length){
+
+        container.innerHTML=`
+            <div class="empty-formula">
+                ยังไม่มีสูตรโปรด
+            </div>
+        `;
+
+        return;
+    }
+
+    container.innerHTML =
+        favorites.map(formula=>`
+
+        <div class="formula-mini-item">
+
+            <div
+                class="formula-info"
+                onclick="useFormula('${formula.id}')">
+
+                <div class="formula-name">
+                    ${formula.name}
+                </div>
+
+                <div class="formula-description">
+                    ${formula.description}
+                </div>
+
+                <span class="formula-code">
+                    ${formula.code}
+                </span>
+
+            </div>
+
+            <button
+                class="favorite-btn active"
+                onclick="toggleFavoriteById('${formula.id}')">
+
+                ★
+
+            </button>
+
+        </div>
+
+        `).join("");
+
+}
+
+
+/* ==================================================
+   RECENT
+================================================== */
+
+function getRecent(){
+
+    return JSON.parse(
+        localStorage.getItem("excelHubRecent") || "[]"
+    );
+
+}
+
+
+function saveRecent(formula){
+
+    let recent =
+        getRecent();
+
+    recent =
+        recent.filter(
+            item=>item.id!==formula.id
+        );
+
+    recent.unshift(formula);
+
+    recent =
+        recent.slice(0,6);
+
+    localStorage.setItem(
+        "excelHubRecent",
+        JSON.stringify(recent)
+    );
+
+    renderRecentFormulas();
+
+}
+
+
+function renderRecentFormulas(){
+
+    const container =
+        document.getElementById("recentFormulas");
+
+    const recent =
+        getRecent();
+
+    if(!recent.length){
+
+        container.innerHTML=`
+            <div class="empty-formula">
+                ยังไม่มีสูตรที่ใช้งานล่าสุด
+            </div>
+        `;
+
+        return;
+    }
+
+    container.innerHTML =
+        recent.map(formula=>`
+
+        <div class="formula-mini-item">
+
+            <div
+                class="formula-info"
+                onclick="useFormula('${formula.id}')">
+
+                <div class="formula-name">
+                    ${formula.name}
+                </div>
+
+                <div class="formula-description">
+                    ${formula.description}
+                </div>
+
+                <span class="formula-code">
+                    ${formula.code}
+                </span>
+
+            </div>
+
+            <button
+                class="favorite-btn ${isFavorite(formula.id)?"active":""}"
+                onclick="toggleFavoriteById('${formula.id}')">
+
+                ${isFavorite(formula.id)?"★":"☆"}
+
+            </button>
+
+        </div>
+
+        `).join("");
+
+}
+
+
+/* ==================================================
+   USE FORMULA
+================================================== */
+
+function useFormula(id){
+
+    const formula =
+        formulas.find(item=>item.id===id);
+
+    if(!formula) return;
+
+    saveRecent(formula);
+
+    showSection("calculator",null);
+
+    document
+        .getElementById("calculatorFormula")
+        .value=id;
+
+    loadCalculator();
+
+}
+
+
+/* ==================================================
+   CALCULATOR SELECT
+================================================== */
+
+function loadCalculator(){
+    const id=document.getElementById("calculatorFormula").value;
+    const formula=formulas.find(item=>item.id===id);
+    const inputArea=document.getElementById("calculatorInputs");
+    if(!formula){
+        document.getElementById("calculatorTitle").textContent="เลือกสูตรที่ต้องการคำนวณ";
+        inputArea.innerHTML="";
+        return;
+    }
+    document.getElementById("calculatorTitle").textContent=formula.name;
+    const numericList=["sum","average","max","min","product","median","mode","stdev","var","percentile","quartile","large","small","rank","count","countblank","sumproduct"];
+    if(numericList.includes(formula.type)){
+        inputArea.innerHTML=`<div class="input-group"><label>ข้อมูลตัวเลข (คั่นด้วย ,)</label><input id="numbersInput" placeholder="เช่น 10,20,30,40,50"></div>`;
+    }else if(["round","roundup","rounddown","mround","power","mod","quotient","log","randbetween"].includes(formula.type)){
+        inputArea.innerHTML=`<div class="input-group"><label>ตัวเลข / ค่าแรก</label><input id="value1" type="number" placeholder="เช่น 25.75"></div><div class="input-group"><label>ค่าที่สอง</label><input id="value2" type="number" placeholder="เช่น 2"></div>`;
+    }else if(formula.type==="distance"){
+        inputArea.innerHTML=`<div class="input-group"><label>X1</label><input id="x1" type="number"></div><div class="input-group"><label>Y1</label><input id="y1" type="number"></div><div class="input-group"><label>X2</label><input id="x2" type="number"></div><div class="input-group"><label>Y2</label><input id="y2" type="number"></div>`;
+    }else if(["if","ifs","and","or","not","xor","isnumber","istext","isblank","iserror","iferror"].includes(formula.type)){
+        inputArea.innerHTML=`<div class="input-group"><label>ค่า A</label><input id="textA" placeholder="เช่น 75 หรือ ผ่าน"></div><div class="input-group"><label>ค่า B / เกณฑ์ (ถ้ามี)</label><input id="textB" placeholder="เช่น 50"></div>`;
+    }else if(["left","right","mid","len","trim","upper","lower","proper","find","search","substitute","replace","exact","rept","char","code","unichar","unicode","text","concat","textjoin"].includes(formula.type)){
+        inputArea.innerHTML=`<div class="input-group"><label>ข้อความ</label><input id="textA" placeholder="เช่น Excel Formula Hub"></div><div class="input-group"><label>ค่าเพิ่มเติม (ถ้ามี)</label><input id="textB" placeholder="เช่น 5 หรือ ข้อความใหม่"></div>`;
+    }else if(["today","now"].includes(formula.type)){
+        inputArea.innerHTML=`<div class="input-group"><label>ไม่ต้องกรอกข้อมูล</label><input value="กดคำนวณเพื่อแสดงผล" disabled></div>`;
+    }else if(["date","year","month","day","hour","minute","second","weekday","weeknum","edate","eomonth","days","datedif","networkdays"].includes(formula.type)){
+        inputArea.innerHTML=`<div class="input-group"><label>วันที่ A</label><input id="dateA" type="date"></div><div class="input-group"><label>วันที่ B / จำนวนเดือน (ถ้ามี)</label><input id="dateB" type="date"></div>`;
+    }else if(["rand","pi","sqrt","abs","int","trunc","exp","ln","log10","sign","degrees","radians","sin","cos","tan","n"].includes(formula.type)){
+        inputArea.innerHTML=`<div class="input-group"><label>ตัวเลข</label><input id="value1" type="number" placeholder="เช่น 25.75"></div>`;
+    }else{
+        inputArea.innerHTML=`<div class="input-group"><label>ข้อมูล</label><input id="textA" placeholder="กรอกข้อมูลสำหรับทดลองสูตร"></div>`;
+    }
+}
+
+/* ==================================================
+   CALCULATE
+================================================== */
+
+function calculateFormula(){
+    const id=document.getElementById("calculatorFormula").value;
+    const formula=formulas.find(item=>item.id===id);
+    const result=document.getElementById("calculatorResult");
+    if(!formula){result.textContent="กรุณาเลือกสูตรก่อน";return;}
+    saveRecent(formula);
+    const nums=()=> (document.getElementById("numbersInput")?.value||"").split(",").map(Number).filter(n=>!Number.isNaN(n));
+    const v1=()=>Number(document.getElementById("value1")?.value);
+    const v2=()=>Number(document.getElementById("value2")?.value);
+    const a=()=>document.getElementById("textA")?.value||"";
+    const b=()=>document.getElementById("textB")?.value||"";
+    try{
+        let x=nums(), answer;
+        switch(formula.type){
+            case"sum": answer=x.reduce((a,b)=>a+b,0); break;
+            case"average": answer=x.length?x.reduce((a,b)=>a+b,0)/x.length:0; break;
+            case"max": answer=Math.max(...x); break;
+            case"min": answer=Math.min(...x); break;
+            case"product": answer=x.reduce((a,b)=>a*b,1); break;
+            case"count": answer=x.length; break;
+            case"countblank": answer=(document.getElementById("numbersInput")?.value||"").split(",").filter(v=>v.trim()==="").length; break;
+            case"median": {x.sort((a,b)=>a-b); let m=Math.floor(x.length/2); answer=x.length%2?x[m]:(x[m-1]+x[m])/2;break;}
+            case"mode": {let m=new Map();x.forEach(n=>m.set(n,(m.get(n)||0)+1));answer=[...m.entries()].sort((a,b)=>b[1]-a[1])[0]?.[0]??"ไม่มีฐานนิยม";break;}
+            case"large": x.sort((a,b)=>b-a); answer=x[Math.max(0,(v2()||1)-1)]; break;
+            case"small": x.sort((a,b)=>a-b); answer=x[Math.max(0,(v2()||1)-1)]; break;
+            case"rank": {let n=v1(); let arr=x.length?x:[n]; answer=1+arr.filter(q=>q>n).length;break;}
+            case"percentile": {x.sort((a,b)=>a-b);let p=v2()||0.75;let pos=(x.length-1)*p;let lo=Math.floor(pos),hi=Math.ceil(pos);answer=x[lo]+(x[hi]-x[lo])*(pos-lo);break;}
+            case"quartile": {x.sort((a,b)=>a-b);let p=(v2()||1)/4;let pos=(x.length-1)*p;let lo=Math.floor(pos),hi=Math.ceil(pos);answer=x[lo]+(x[hi]-x[lo])*(pos-lo);break;}
+            case"stdev": {let avg=x.reduce((a,b)=>a+b,0)/x.length;answer=Math.sqrt(x.reduce((s,n)=>s+(n-avg)**2,0)/(x.length-1));break;}
+            case"var": {let avg=x.reduce((a,b)=>a+b,0)/x.length;answer=x.reduce((s,n)=>s+(n-avg)**2,0)/(x.length-1);break;}
+            case"sumproduct": {let vals=(document.getElementById("numbersInput")?.value||"").split(";").map(row=>row.split(",").map(Number));answer=vals.reduce((s,row)=>s+(row[0]||0)*(row[1]||0),0);break;}
+            case"round": answer=Number(v1().toFixed(v2()||0));break;
+            case"roundup": {let f=10**(v2()||0);answer=Math.ceil(v1()*f)/f;break;}
+            case"rounddown": {let f=10**(v2()||0);answer=Math.floor(v1()*f)/f;break;}
+            case"mround": {let m=v2()||1;answer=Math.round(v1()/m)*m;break;}
+            case"int": answer=Math.floor(v1());break;
+            case"trunc": {let f=10**(v2()||0);answer=Math.trunc(v1()*f)/f;break;}
+            case"abs": answer=Math.abs(v1());break;
+            case"mod": answer=v1()%v2();break;
+            case"power": answer=v1()**v2();break;
+            case"sqrt": answer=Math.sqrt(v1());break;
+            case"quotient": answer=Math.trunc(v1()/v2());break;
+            case"rand": answer=Math.random();break;
+            case"randbetween": answer=Math.floor(Math.random()*(v2()-v1()+1))+v1();break;
+            case"pi": answer=Math.PI;break;
+            case"exp": answer=Math.exp(v1());break;
+            case"ln": answer=Math.log(v1());break;
+            case"log": answer=Math.log(v1())/Math.log(v2()||10);break;
+            case"log10": answer=Math.log10(v1());break;
+            case"left": answer=a().slice(0,Number(b())||5);break;
+            case"right": answer=a().slice(-(Number(b())||5));break;
+            case"mid": answer=a().slice((Number(b())||2)-1,(Number(b())||2)-1+(Number(document.getElementById("value2")?.value)||5));break;
+            case"len": answer=a().length;break;
+            case"trim": answer=a().trim().replace(/\s+/g," ");break;
+            case"upper": answer=a().toUpperCase();break;
+            case"lower": answer=a().toLowerCase();break;
+            case"proper": answer=a().toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());break;
+            case"concat": answer=a()+b();break;
+            case"textjoin": answer=(document.getElementById("textA")?.value||"").split(",").map(s=>s.trim()).filter(Boolean).join(", ");break;
+            case"text": answer=Number(a())===Number(a())?Number(a()).toFixed(Number(b())||2):a();break;
+            case"find": answer=a().indexOf(b())+1;break;
+            case"search": answer=a().toLowerCase().indexOf(b().toLowerCase())+1;break;
+            case"substitute": answer=a().split(b()).join(document.getElementById("value2")?.value||"");break;
+            case"replace": answer=a().slice(0,1)+(b())+a().slice(4);break;
+            case"exact": answer=a()===b();break;
+            case"rept": answer=a().repeat(Number(b())||5);break;
+            case"char": answer=String.fromCharCode(v1());break;
+            case"code": answer=a().charCodeAt(0);break;
+            case"unichar": answer=String.fromCodePoint(v1());break;
+            case"unicode": answer=a().codePointAt(0);break;
+            case"today": answer=new Date().toLocaleDateString("th-TH");break;
+            case"now": answer=new Date().toLocaleString("th-TH");break;
+            case"date": answer=new Date(`${a()||"2026-08-28"}`).toLocaleDateString("th-TH");break;
+            case"year": answer=new Date(document.getElementById("dateA")?.value||Date.now()).getFullYear();break;
+            case"month": answer=new Date(document.getElementById("dateA")?.value||Date.now()).getMonth()+1;break;
+            case"day": answer=new Date(document.getElementById("dateA")?.value||Date.now()).getDate();break;
+            case"hour": answer=new Date().getHours();break;
+            case"minute": answer=new Date().getMinutes();break;
+            case"second": answer=new Date().getSeconds();break;
+            case"time": answer=new Date().toLocaleTimeString("th-TH");break;
+            case"weekday": answer=new Date(document.getElementById("dateA")?.value||Date.now()).getDay()||7;break;
+            case"weeknum": {let d=new Date(document.getElementById("dateA")?.value||Date.now());let one=new Date(d.getFullYear(),0,1);answer=Math.ceil((((d-one)/86400000)+one.getDay()+1)/7);break;}
+            case"edate": {let d=new Date(document.getElementById("dateA")?.value||Date.now());d.setMonth(d.getMonth()+(Number(b())||3));answer=d.toLocaleDateString("th-TH");break;}
+            case"eomonth": {let d=new Date(document.getElementById("dateA")?.value||Date.now());d=new Date(d.getFullYear(),d.getMonth()+1,0);answer=d.toLocaleDateString("th-TH");break;}
+            case"days": {let d1=new Date(document.getElementById("dateA")?.value),d2=new Date(document.getElementById("dateB")?.value);answer=Math.round((d2-d1)/86400000);break;}
+            case"datedif": {let d1=new Date(document.getElementById("dateA")?.value),d2=new Date(document.getElementById("dateB")?.value);answer=Math.max(0,d2.getFullYear()-d1.getFullYear()-((d2.getMonth()<d1.getMonth())||(d2.getMonth()===d1.getMonth()&&d2.getDate()<d1.getDate())));break;}
+            case"networkdays": {let d1=new Date(document.getElementById("dateA")?.value),d2=new Date(document.getElementById("dateB")?.value);answer=0;for(let d=new Date(d1);d<=d2;d.setDate(d.getDate()+1)){if(d.getDay()!==0&&d.getDay()!==6)answer++;}break;}
+            case"if": answer=Number(a())>=Number(b()||50)?"ผ่าน":"ไม่ผ่าน";break;
+            case"and": answer=Number(a())>=Number(b()||50)&&Number(a())!==0;break;
+            case"or": answer=Number(a())>=Number(b()||50)||Number(a())!==0;break;
+            case"not": answer=!Boolean(Number(a())||a());break;
+            case"xor": answer=Boolean(Number(a()))!==Boolean(Number(b()));break;
+            case"ifs": answer=Number(a())>=80?"A":Number(a())>=70?"B":Number(a())>=60?"C":"F";break;
+            case"isnumber": answer=!Number.isNaN(Number(a()))&&a()!=="";break;
+            case"istext": answer=isNaN(Number(a()))&&a()!=="";break;
+            case"isblank": answer=a()==="";break;
+            case"iserror": answer=false;break;
+            case"iferror": answer=(b()==="0"||b()==="")?0:a();break;
+            case"sign": answer=Math.sign(v1());break;
+            case"degrees": answer=v1()*180/Math.PI;break;
+            case"radians": answer=v1()*Math.PI/180;break;
+            case"sin": answer=Math.sin(v1());break;
+            case"cos": answer=Math.cos(v1());break;
+            case"tan": answer=Math.tan(v1());break;
+            case"n": answer=Number(a())||0;break;
+            default: answer="ตัวอย่างการใช้งาน: "+formula.code;
+        }
+        result.textContent="ผลลัพธ์: "+answer;
+    }catch(e){result.textContent="กรุณาตรวจสอบข้อมูลที่กรอกให้ถูกต้อง";}
+}
+
+/* ==================================================
+   GRADE
+================================================== */
+
+function calculateGrade(){
+
+    const score =
+        Number(
+            document.getElementById("score").value
+        );
+
+    const result =
+        document.getElementById("gradeResult");
+
+    if(isNaN(score) || score<0 || score>100){
+
+        result.textContent =
+            "กรุณากรอกคะแนนระหว่าง 0 - 100";
+
+        return;
+
+    }
+
+    let grade;
+
+    if(score>=80) grade="A";
+    else if(score>=75) grade="B+";
+    else if(score>=70) grade="B";
+    else if(score>=65) grade="C+";
+    else if(score>=60) grade="C";
+    else if(score>=55) grade="D+";
+    else if(score>=50) grade="D";
+    else grade="F";
+
+    result.textContent =
+        "คะแนน "+score+" คะแนน → เกรด "+grade;
+
+}
+
+
+/* ==================================================
+   MERGE FILE
+================================================== */
+
+async function mergeTextFiles(){
+
+    const files =
+        document.getElementById("mergeFiles")
+        .files;
+
+    if(!files.length){
+
+        alert("กรุณาเลือกไฟล์ก่อน");
+
+        return;
+
+    }
+
+    let output="";
+
+    for(const file of files){
+
+        output +=
+            "\n===== "+file.name+" =====\n\n";
+
+        output +=
+            await file.text();
+
+        output += "\n";
+
+    }
+
+    document.getElementById("mergeResult")
+    .value=output;
+
+}
+
+
+/* ==================================================
+   SPLIT TEXT
+================================================== */
+
+function splitText(){
+
+    const text =
+        document
+        .getElementById("splitText")
+        .value;
+
+    const parts =
+        text
+        .split(/\n+/)
+        .filter(x=>x.trim()!=="");
+
+    document
+        .getElementById("splitResult")
+        .value =
+        parts
+        .map(
+            (x,i)=>
+            "ส่วนที่ "+(i+1)+": "+x
+        )
+        .join("\n\n");
+
+}
+
+
+/* ==================================================
+   READ FILE
+================================================== */
+
+async function readTextFile(){
+
+    const file =
+        document
+        .getElementById("textFile")
+        .files[0];
+
+    if(!file){
+
+        alert("กรุณาเลือกไฟล์");
+
+        return;
+
+    }
+
+    const text =
+        await file.text();
+
+    document
+        .getElementById("aiText")
+        .value=text;
+
+}
+
+
+/* ==================================================
+   SUMMARY
+================================================== */
+
+function summarizeText(){
+
+    const text =
+        document
+        .getElementById("aiText")
+        .value
+        .trim();
+
+    const result =
+        document
+        .getElementById("summaryResult");
+
+    if(!text){
+
+        result.textContent =
+            "กรุณาอ่านไฟล์หรือใส่ข้อความก่อน";
+
+        return;
+
+    }
+
+    const sentences =
+        text
+        .split(/[.!?。\n]+/)
+        .map(x=>x.trim())
+        .filter(Boolean);
+
+    const summary =
+        sentences.slice(0,5).join(" ");
+
+    result.textContent =
+        "สรุปเบื้องต้น: "+summary;
+
+}
+
+
+/* ==================================================
+   INITIALIZE
+================================================== */
+
+document.addEventListener(
+"DOMContentLoaded",
+function(){
+
+    /* ตรวจสอบ Login */
+
+    const loggedIn =
+        localStorage.getItem(
+            "excelHubLoggedIn"
+        );
+
+    if(loggedIn==="true"){
+
+        document
+        .getElementById("loginOverlay")
+        .style.display="none";
+
+    }
+
+
+    /* แสดงสูตร */
+
+    renderFormulas();
+
+    renderHomeFormulas();
+
+    renderRecentFormulas();
+
+    renderFavoriteFormulas();
+
+
+    /* Select สูตร */
+
+    const select =
+        document.getElementById(
+            "calculatorFormula"
+        );
+
+    formulas.forEach(formula=>{
+
+        const option =
+            document.createElement("option");
+
+        option.value =
+            formula.id;
+
+        option.textContent =
+            formula.name;
+
+        select.appendChild(option);
+
+    });
+
+});
+</script>
+
+</body>
+</html>
